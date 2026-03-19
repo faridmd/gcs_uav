@@ -1,0 +1,21 @@
+<launch>
+
+  <!-- Gazebo -->
+  <include file="$(find iq_sim)/launch/runway.launch"/>
+
+  <!-- SITL -->
+  <node name="sitl"
+        pkg="gcs_uav"
+        type="start_sitl.sh"
+        output="screen"/>
+
+  <!-- MAVROS -->
+  <include file="$(find iq_sim)/launch/apm.launch"/>
+
+  <!-- GCS UI -->
+  <node name="gcs_ui"
+        pkg="gcs_uav"
+        type="gcs_ui.py"
+        output="screen"/>
+
+</launch>
